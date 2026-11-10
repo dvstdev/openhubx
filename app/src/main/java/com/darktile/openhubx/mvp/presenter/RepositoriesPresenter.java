@@ -314,6 +314,10 @@ public class RepositoriesPresenter extends BasePagerPresenter<IRepositoriesContr
         mView.hideLoading();
     }
 
+    public void setSince(TrendingSince since) {
+        this.since = since;
+    }
+
     public void setLanguage(TrendingLanguage language) {
         this.language = language;
     }

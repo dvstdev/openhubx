@@ -23,6 +23,9 @@ import android.widget.TextView;
 import com.darktile.dataautoaccess.annotation.AutoAccess;
 import com.darktile.openhubx.AppData;
 import com.darktile.openhubx.R;
+import com.darktile.openhubx.AppApplication;
+import com.darktile.openhubx.mvp.presenter.TrendingPresenter;
+import com.darktile.openhubx.mvp.model.TrendingLanguage;
 import com.darktile.openhubx.common.GlideApp;
 import com.darktile.openhubx.dao.AuthUser;
 import com.darktile.openhubx.inject.component.AppComponent;
@@ -46,6 +49,7 @@ import com.darktile.openhubx.ui.widget.NewYearWishesDialog;
 import com.darktile.openhubx.util.PrefUtils;
 import com.darktile.openhubx.util.StringUtils;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -81,6 +85,9 @@ public class MainActivity extends BaseDrawerActivity<MainPresenter>
     private final Map<Integer, String> TAG_MAP = new HashMap<>();
 
     private final int SETTINGS_REQUEST_CODE = 100;
+    private final int SORT_LANGUAGE_REQUEST_CODE = 101;
+    /** Language picked for the bottom-bar Trending page; null means all languages. */
+    private TrendingLanguage trendingLanguage;
 
     @AutoAccess int selectedPage ;
     private boolean isAccountsAdded = false;
@@ -203,8 +210,83 @@ public class MainActivity extends BaseDrawerActivity<MainPresenter>
             navViewStart.getHeaderView(0).setOnClickListener(v -> promptSignIn());
         }
 
-        tabLayout.setVisibility(View.GONE);
+        setupTrendingTabs();
+        updateTrendingTabs(selectedPage);   // tabLayout is ready only now
+        if (selectedPage == R.id.nav_bn_trending) updateTitle(selectedPage);
         setupBottomBar();
+    }
+
+    /** Daily / Weekly / Monthly tabs for the bottom-bar Trending page. */
+    private void setupTrendingTabs() {
+        tabLayout.removeAllTabs();
+        tabLayout.addTab(tabLayout.newTab().setText(R.string.daily));
+        tabLayout.addTab(tabLayout.newTab().setText(R.string.weekly));
+        tabLayout.addTab(tabLayout.newTab().setText(R.string.monthly));
+        Fragment trending = getSupportFragmentManager().findFragmentByTag(TAG_MAP.get(R.id.nav_bn_trending));
+        if (trending != null && trending.getArguments() != null) {
+            trendingLanguage = trending.getArguments().getParcelable("language");
+            Object since = trending.getArguments().getSerializable("since");
+            if (since instanceof TrendingSince) {
+                TabLayout.Tab tab = tabLayout.getTabAt(((TrendingSince) since).ordinal());
+                if (tab != null) tab.select();
+            }
+        }
+        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                Fragment fragment = getSupportFragmentManager()
+                        .findFragmentByTag(TAG_MAP.get(R.id.nav_bn_trending));
+                if (fragment instanceof RepositoriesFragment) {
+                    ((RepositoriesFragment) fragment).onSinceUpdate(TrendingSince.values()[tab.getPosition()]);
+                }
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+                onToolbarDoubleClick();
+            }
+        });
+    }
+
+    /** Lets the user pick one language for the Trending list, like the side-bar Trending screen. */
+    private void showTrendingLanguagePicker() {
+        ArrayList<TrendingLanguage> languages = TrendingPresenter.loadLocal(getActivity(),
+                AppApplication.get().getAppComponent().getDaoSession());
+        String[] names = new String[languages.size()];
+        int checked = 0;
+        for (int i = 0; i < languages.size(); i++) {
+            names[i] = languages.get(i).getName();
+            if (trendingLanguage != null && languages.get(i).equals(trendingLanguage)) checked = i;
+        }
+        new AlertDialog.Builder(getActivity())
+                .setTitle(R.string.my_languages)
+                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                    dialog.dismiss();
+                    setTrendingLanguage(languages.get(which));
+                })
+                .setNeutralButton(R.string.edit, (dialog, which) -> LanguagesEditorActivity.show(getActivity(),
+                        LanguagesEditorActivity.LanguageEditorMode.Sort, SORT_LANGUAGE_REQUEST_CODE))
+                .show();
+    }
+
+    private void setTrendingLanguage(@NonNull TrendingLanguage language) {
+        if (language.equals(trendingLanguage)) return;
+        trendingLanguage = language;
+        Fragment fragment = getSupportFragmentManager().findFragmentByTag(TAG_MAP.get(R.id.nav_bn_trending));
+        if (fragment instanceof RepositoriesFragment) {
+            ((RepositoriesFragment) fragment).onLanguageUpdate(language);
+        }
+        updateTitle(R.id.nav_bn_trending);
+    }
+
+    /** Show the since tabs only on the Trending page. */
+    private void updateTrendingTabs(int navId) {
+        if (tabLayout == null) return;
+        tabLayout.setVisibility(navId == R.id.nav_bn_trending ? View.VISIBLE : View.GONE);
     }
 
     private void setupBottomBar() {
@@ -420,7 +502,18 @@ public class MainActivity extends BaseDrawerActivity<MainPresenter>
         getMenuInflater().inflate(R.menu.menu_sort, menu);
         MenuItem menuItem = menu.findItem(R.id.nav_sort);
         menuItem.setVisible(selectedPage == R.id.nav_owned || selectedPage == R.id.nav_starred);
+        getMenuInflater().inflate(R.menu.menu_trending, menu);
+        menu.findItem(R.id.nav_languages).setVisible(selectedPage == R.id.nav_bn_trending);
         return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.nav_languages) {
+            showTrendingLanguagePicker();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override
@@ -494,11 +587,17 @@ public class MainActivity extends BaseDrawerActivity<MainPresenter>
 
     private void updateTitle(int itemId) {
         int titleId = FRAGMENT_TITLE_LIST.get(FRAGMENT_NAV_ID_LIST.indexOf(itemId));
-        setToolbarTitle(getString(titleId));
+        String subTitle = null;
+        if (itemId == R.id.nav_bn_trending) {
+            subTitle = trendingLanguage != null ? trendingLanguage.getName() : getString(R.string.all_languages);
+        }
+        setToolbarTitle(getString(titleId), subTitle);
     }
 
     private void loadFragment(int itemId) {
         selectedPage = itemId;
+        // Every page switch (bottom bar, side bar, restore) passes here, so the tabs follow it.
+        updateTrendingTabs(itemId);
         String fragmentTag = TAG_MAP.get(itemId);
         Fragment showFragment = getSupportFragmentManager().findFragmentByTag(fragmentTag);
         boolean isExist = true;

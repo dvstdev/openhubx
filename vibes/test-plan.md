@@ -40,6 +40,8 @@ command line, so it can show up in the process list while the run is going.
 | Guest tapped an account page | Pages assumed a user | `GuestModeE2eTest.guest_accountPage_asksToSignIn` | — |
 | About force-closed | `MaterialCardView` on an AppCompat theme | `GuestModeE2eTest.about_opens` | — |
 | Keyboard covered search | Box was in the toolbar | `GuestModeE2eTest.search_boxStaysVisibleWithKeyboard` | — |
+| Bottom-bar Trending had no Daily / Weekly / Monthly or language filter | Page was one fixed Daily list | `TrendingFiltersE2eTest.guest_timeTabsAndLanguageFilter` (one flow: tabs, language, gone on Topics, kept on return) | — |
+| Daily / Weekly / Monthly stayed on My repos, Bookmarks and other pages | Bottom bar switched pages via `navigate()`, which never hid the tabs | `TrendingFiltersE2eTest.guest_timeTabsAndLanguageFilter` (Topics) and `signedIn_tabsOnlyOnTrending` (7 pages) | token for the 7-page test |
 | "No browser clients installed" | No `<queries>` on Android 11+ | `BrowserLoginE2eTest.appCanSeeABrowser` | a browser |
 | Browser login crashed | `PendingIntent` with no mutability flag (Android 12+) | `BrowserLoginE2eTest.browserRow_opensBrowserWithoutCrash` | a browser |
 | Add / switch account crashed | Same `PendingIntent` bug via Add account | `AccountE2eTest.addAccount_browserLogin_doesNotCrash` | token |

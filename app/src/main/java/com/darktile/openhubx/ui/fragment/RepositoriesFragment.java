@@ -211,14 +211,23 @@ public class RepositoriesFragment extends ListFragment<RepositoriesPresenter, Re
         mPresenter.loadRepositories(filter);
     }
 
+    /** Reload Trending for a new time range (daily / weekly / monthly). */
+    public void onSinceUpdate(@NonNull TrendingSince since) {
+        if (getArguments() != null) getArguments().putSerializable("since", since);
+        if (mPresenter != null) {
+            mPresenter.setSince(since);
+            mPresenter.setLoaded(false);
+            mPresenter.prepareLoadData();
+        }
+    }
+
     @Override
     public void onLanguageUpdate(TrendingLanguage language) {
+        if (getArguments() != null) getArguments().putParcelable("language", language);
         if(mPresenter != null){
             mPresenter.setLanguage(language);
             mPresenter.setLoaded(false);
             mPresenter.prepareLoadData();
-        } else {
-            getArguments().putParcelable("language", language);
         }
     }
 
