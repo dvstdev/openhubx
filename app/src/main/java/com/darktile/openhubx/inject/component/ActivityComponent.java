@@ -11,7 +11,9 @@ import com.darktile.openhubx.ui.activity.IssuesActivity;
 import com.darktile.openhubx.ui.activity.LoginActivity;
 import com.darktile.openhubx.ui.activity.MainActivity;
 import com.darktile.openhubx.ui.activity.ProfileActivity;
+import com.darktile.openhubx.ui.activity.JobLogActivity;
 import com.darktile.openhubx.ui.activity.ReleaseInfoActivity;
+import com.darktile.openhubx.ui.activity.WorkflowRunActivity;
 import com.darktile.openhubx.ui.activity.RepositoryActivity;
 import com.darktile.openhubx.ui.activity.SearchActivity;
 import com.darktile.openhubx.ui.activity.SettingsActivity;
@@ -35,6 +37,8 @@ public interface ActivityComponent {
     void inject(ProfileActivity activity);
     void inject(SearchActivity activity);
     void inject(ReleaseInfoActivity activity);
+    void inject(WorkflowRunActivity activity);
+    void inject(JobLogActivity activity);
     void inject(IssuesActivity activity);
     void inject(IssueDetailActivity activity);
     void inject(EditIssueActivity activity);

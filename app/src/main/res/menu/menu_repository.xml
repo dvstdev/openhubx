@@ -45,6 +45,10 @@
         android:title="@string/releases"
         app:showAsAction="never"/>
     <item
+        android:id="@+id/action_actions"
+        android:title="@string/actions"
+        app:showAsAction="never"/>
+    <item
         android:id="@+id/action_wiki"
         android:title="@string/wiki"
         app:showAsAction="never"/>

@@ -42,6 +42,12 @@ cd ~/playground/openhubx
 - **Fixes:** OAuth null token, news feed NPEs, stale bookmarks tab, empty Trending/Collections/Topics,
   repo header overlap.
 - **Features:** app-wide font size; bookmark export / import / share (`util/BookmarkBackup.java`).
+- **Actions:** repo menu → Actions (`ActionsActivity`): run list with status colours; run page
+  (`WorkflowRunActivity`) with jobs, steps (failed jobs open), and artifacts; tap an artifact to
+  download its zip; Log opens the job log (`JobLogActivity`, last 512 KB, timestamps and colour
+  codes removed). API in `http/ActionsService.java`. Artifact zips: `http/ActionsDownloads.java`
+  reads the 302 signed link without following it, then hands it to the downloader.
+  Logs and artifacts need a sign-in; a token without Actions read gets a hint, not an error.
 - **QR login 5.0:** fine-grained PAT → offline generator `tools/qr-generator/index.html` → ZXing in-app scanner.
   Envelope base64url `{v:1, typ:"ghtok", tt, tok, exp, scope?, nonce}`, validated with `GET /user`
   (`auth/qr/QrLoginPayload*.java`).

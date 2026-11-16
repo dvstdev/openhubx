@@ -19,6 +19,7 @@ import com.darktile.openhubx.R;
 import com.darktile.openhubx.dao.AuthUser;
 import com.darktile.openhubx.common.AppEventBus;
 import com.darktile.openhubx.dao.DaoSession;
+import com.darktile.openhubx.http.ActionsService;
 import com.darktile.openhubx.http.CommitService;
 import com.darktile.openhubx.http.GitHubWebPageService;
 import com.darktile.openhubx.http.IssueService;
@@ -170,6 +171,10 @@ public abstract class BasePresenter<V extends IBaseContract.View> implements IBa
 
     protected OpenHubService getOpenHubService() {
         return getServices(OpenHubService.class, AppConfig.OPENHUB_BASE_URL, true);
+    }
+
+    protected ActionsService getActionsService() {
+        return getServices(ActionsService.class);
     }
 
     protected IssueService getIssueService() {

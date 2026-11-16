@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="actions">Actions</string>
+    <string name="jobs">Jobs</string>
+    <string name="artifacts">Artifacts</string>
+    <string name="view_log">Log</string>
+    <string name="no_workflow_runs">No workflow runs</string>
+    <string name="no_artifacts">No artifacts</string>
+    <string name="no_jobs">No jobs</string>
+    <string name="workflow_run_number">%1$s #%2$d</string>
+    <string name="workflow_run_meta">%1$s · %2$s · %3$s</string>
+    <string name="workflow_run_attempt">Attempt %1$d</string>
+    <string name="workflow_run_branch">Branch: %1$s @ %2$s</string>
+    <string name="workflow_run_trigger">Trigger: %1$s by %2$s</string>
+    <string name="workflow_run_status">Status: %1$s</string>
+    <string name="workflow_run_started">Started: %1$s</string>
+    <string name="workflow_run_duration">Duration: %1$s</string>
+    <string name="workflow_step">%1$d. %2$s</string>
+    <string name="artifact_meta">%1$s · expires %2$s</string>
+    <string name="artifact_meta_expired">%1$s · expired</string>
+    <string name="artifact_expired">This artifact has expired</string>
+    <string name="artifact_sign_in">Sign in to download artifacts</string>
+    <string name="artifact_preparing">Preparing download…</string>
+    <string name="actions_scope_hint">This sign-in can\'t read Actions here. Use the browser sign-in, or grant Actions read access to your token.</string>
+    <string name="job_log_sign_in">Sign in to see job logs</string>
+    <string name="job_log_gone">This log is no longer available</string>
+    <string name="job_log_empty">The log is empty</string>
+    <string name="job_log_cut">… showing the last %1$d KB of the log</string>
+</resources>

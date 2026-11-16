@@ -49,6 +49,7 @@ command line, so it can show up in the process list while the run is going.
 | Notifications: "java.lang.Error · Tap to retry" | Empty HTTP/2 reason + 403 shown as retryable | `AccountE2eTest.notifications_fineGrainedToken_showsHintNoRetry` | fine-grained token |
 | Bookmarks lost on switch | `OWNER_LOGIN_ID` never written or read | `BookmarkPerAccountE2eTest` (2 tests, device database) | — |
 | Import took another account's bookmarks | Import kept the file's bookmark ids, so it overwrote rows on the same phone | `BookmarkPerAccountE2eTest.importOtherAccountsExport_copiesWithoutTakingTheirs` | — |
+| Repo page had no way to see Actions runs, logs or artifacts | Feature added (repo menu → Actions) | `RepoActionsE2eTest.guest_actionsRunsJobsAndLogHint` (one flow on `dvstdev/openhubx`: menu → runs → run → jobs + debug APK artifact → Log asks to sign in) and `signedIn_jobLogShowsText` | token for the log test |
 | Import failed on files from other phones | Dates are saved as locale text; one bad row failed the whole file | `BookmarkBackupParseTest` (unit) | — |
 
 ## Still manual

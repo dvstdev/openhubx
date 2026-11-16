@@ -169,6 +169,10 @@ public class RepositoryActivity extends PagerActivity<RepositoryPresenter>
         } else if (itemId == R.id.action_releases) {
             showReleases();
             return true;
+        } else if (itemId == R.id.action_actions) {
+            ActionsActivity.show(getActivity(), mPresenter.getRepository().getOwner().getLogin(),
+                    mPresenter.getRepository().getName());
+            return true;
         } else if (itemId == R.id.action_wiki) {
             WikiActivity.show(getActivity(), mPresenter.getRepository().getOwner().getLogin(),
                     mPresenter.getRepository().getName());

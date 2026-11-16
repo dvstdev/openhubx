@@ -17,6 +17,7 @@ import com.darktile.openhubx.ui.fragment.IssuesFragment;
 import com.darktile.openhubx.ui.fragment.NotificationsFragment;
 import com.darktile.openhubx.ui.fragment.ProfileInfoFragment;
 import com.darktile.openhubx.ui.fragment.ReleasesFragment;
+import com.darktile.openhubx.ui.fragment.WorkflowRunsFragment;
 import com.darktile.openhubx.ui.fragment.RepoFilesFragment;
 import com.darktile.openhubx.ui.fragment.RepoInfoFragment;
 import com.darktile.openhubx.ui.fragment.RepositoriesFragment;
@@ -45,6 +46,7 @@ public interface FragmentComponent {
     void inject(ProfileInfoFragment fragment);
     void inject(ActivityFragment fragment);
     void inject(ReleasesFragment fragment);
+    void inject(WorkflowRunsFragment fragment);
     void inject(IssuesFragment fragment);
     void inject(IssueTimelineFragment fragment);
     void inject(CommitsFragment fragment);
