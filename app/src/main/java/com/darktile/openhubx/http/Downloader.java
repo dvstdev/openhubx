@@ -9,7 +9,10 @@ import android.content.IntentFilter;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteException;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Environment;
+
+import androidx.core.content.ContextCompat;
 import android.widget.Toast;
 
 import com.orhanobut.logger.Logger;
@@ -63,11 +66,17 @@ public class Downloader {
                 Toasty.error(mContext, mContext.getString(R.string.download_failed), Toast.LENGTH_SHORT).show();
                 return;
             }
+            // Android 10+ lets DownloadManager write to Downloads with no permission, and
+            // Android 13+ never grants WRITE_EXTERNAL_STORAGE, so asking would always fail.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startSafely();
+                return;
+            }
             new RxPermissions(BaseActivity.getCurActivity())
                     .request(Manifest.permission.WRITE_EXTERNAL_STORAGE)
                     .subscribe(granted -> {
                         if (granted) {
-                            start();
+                            startSafely();
                         } else {
                             Toasty.error(mContext, mContext.getString(R.string.permission_storage_denied),
                                     Toast.LENGTH_LONG).show();
@@ -75,6 +84,15 @@ public class Downloader {
                     });
         }catch (Exception e){
             Toasty.error(mContext, e.getMessage()).show();
+        }
+    }
+
+    private void startSafely() {
+        try {
+            start();
+        } catch (Exception e) {
+            Logger.e(e, "download start failed");
+            Toasty.error(mContext, mContext.getString(R.string.download_failed)).show();
         }
     }
 
@@ -95,13 +113,16 @@ public class Downloader {
 //        request.setDescription("Apk Downloading");
         request.setVisibleInDownloadsUi(true);
 
-        request.setDestinationInExternalPublicDir("Download", fileName);
+        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);
 
         downloadManager = (DownloadManager) mContext.getSystemService(Context.DOWNLOAD_SERVICE);
         downloadId = downloadManager.enqueue(request);
 
-        mContext.registerReceiver(receiver,
-                new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
+        // The download provider is another app, so the receiver must be exported.
+        // Android 14 throws if no export flag is given.
+        ContextCompat.registerReceiver(mContext, receiver,
+                new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
+                ContextCompat.RECEIVER_EXPORTED);
 
         Toasty.success(mContext, mContext.getString(R.string.download_start)).show();
     }

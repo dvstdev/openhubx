@@ -47,6 +47,8 @@ cd ~/playground/openhubx
   download its zip; Log opens the job log (`JobLogActivity`, last 512 KB, timestamps and colour
   codes removed). API in `http/ActionsService.java`. Artifact zips: `http/ActionsDownloads.java`
   reads the 302 signed link without following it, then hands it to the downloader.
+  `Downloader` skips the storage permission on Android 10+ (it is never granted on 13+) and
+  registers its receiver as exported (Android 14 throws otherwise); this also fixes release downloads.
   Logs and artifacts need a sign-in; a token without Actions read gets a hint, not an error.
 - **QR login 5.0:** fine-grained PAT → offline generator `tools/qr-generator/index.html` → ZXing in-app scanner.
   Envelope base64url `{v:1, typ:"ghtok", tt, tok, exp, scope?, nonce}`, validated with `GET /user`
