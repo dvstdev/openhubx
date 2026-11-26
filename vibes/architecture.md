@@ -81,6 +81,9 @@ refreshes `ghapp` tokens, adds `Authorization: token …`, and applies cache-fir
 
 - `MainActivity` (extends `BaseDrawerActivity`): bottom bar + three cards
   (`content_main.xml`). The old side drawer still exists but is hidden by the bar.
+- Bottom bar on other pages: shared `layout_bn_bar.xml`. The repo page includes it in XML;
+  other pages call `BottomBar.attach(this)` in `initView` (adds it with
+  `HideBottomViewOnScrollBehavior`). Page list: product-spec §5.
 - `LoginActivity` + `activity_login_new.xml`: list rows styled by `LoginList*` styles.
 - `SearchActivity` + `activity_search_pager.xml`: results pager plus a bottom input panel,
   `windowSoftInputMode="adjustResize"`.

@@ -84,6 +84,33 @@ Found in the bottom bar **More** card, top row.
 - Discover card: Random (public news), Trending, Topics, Following.
 - More card: Switch account, Add account, Logout / Settings, About.
 
+### Bottom bar on other pages
+
+Off the main page, Search opens search. Profile, Discover and More go back to the main
+page with that card open. "Hides" means the bar slides away on scroll down and comes back
+on scroll up.
+
+| Page | Bar | Hides on scroll |
+|---|---|---|
+| Main (Trending, My repos, etc.) | Yes | No |
+| Repo | Yes | Yes |
+| Repo list (forks, user's repos) | Yes | Yes |
+| User list (followers, stargazers) | Yes | Yes |
+| Issues | Yes | Yes |
+| Issue detail | Yes | Yes |
+| Commits list | Yes | Yes |
+| Trace (History / Activity) | Yes | Yes |
+| Bookmarks | Yes | Yes |
+| Notifications | Yes | Yes |
+| Profile (user / org) | No | — |
+| Commit detail, Releases, Release info | No | — |
+| Actions runs, Workflow run | No | — |
+| Trending (old drawer page), Wiki | No | — |
+| File viewer, Job log | No (full screen) | — |
+| Search | No (own bottom box) | — |
+| Settings, About, Languages editor | No | — |
+| Edit issue, Markdown editor, Labels | No (keyboard) | — |
+
 ## 6. Search
 
 - The type box and the search button sit at the **bottom**. The keyboard never covers them
