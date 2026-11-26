@@ -157,10 +157,15 @@ public class RepositoryPresenter extends BasePresenter<IRepositoryContract.View>
         }, httpObserver);
     }
 
+    /** Signed-in login, or null in guest browse. */
+    private static String loggedLogin() {
+        return AppData.INSTANCE.getLoggedUser() == null ? null : AppData.INSTANCE.getLoggedUser().getLogin();
+    }
+
     @Override
     public boolean isForkEnable() {
         if(repository != null && !repository.isFork() &&
-                !repository.getOwner().getLogin().equals(AppData.INSTANCE.getLoggedUser().getLogin())){
+                loggedLogin() != null && !repository.getOwner().getLogin().equals(loggedLogin())){
             return true;
         }
         return false;
@@ -303,9 +308,10 @@ public class RepositoryPresenter extends BasePresenter<IRepositoryContract.View>
 
     @Override
     public boolean isBookmarked() {
+        if(loggedLogin() == null) return false;   // guest: bookmarks belong to an account
         if(!isBookmarkQueried && repository != null){
             bookmarked = daoSession.getBookmarkDao()
-                    .findOneByRepoId(repository.getId(), AppData.INSTANCE.getLoggedUser().getLogin()) != null;
+                    .findOneByRepoId(repository.getId(), loggedLogin()) != null;
             isBookmarkQueried = true;
         }
         return bookmarked;
@@ -313,7 +319,7 @@ public class RepositoryPresenter extends BasePresenter<IRepositoryContract.View>
 
     @Override
     public void bookmark(boolean bookmark) {
-        if(repository == null) return;
+        if(repository == null || loggedLogin() == null) return;
         bookmarked = bookmark;
         Bookmark bookmarkModel = daoSession.getBookmarkDao()
                 .findOneByRepoId(repository.getId(), AppData.INSTANCE.getLoggedUser().getLogin());

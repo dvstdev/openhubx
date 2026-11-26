@@ -123,6 +123,7 @@ public class RepositoryActivity extends PagerActivity<RepositoryPresenter>
             bookmark.setIcon(mPresenter.isBookmarked() ?
                     R.drawable.ic_bookmark_title : R.drawable.ic_un_bookmark_title);
             menu.findItem(R.id.action_wiki).setVisible(mPresenter.getRepository().isHasWiki());
+            bookmark.setVisible(AppData.INSTANCE.getLoggedUser() != null);   // guest has no bookmarks
         }
         return true;
     }
