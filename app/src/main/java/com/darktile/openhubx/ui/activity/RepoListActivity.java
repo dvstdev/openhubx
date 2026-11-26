@@ -3,6 +3,7 @@
 package com.darktile.openhubx.ui.activity;
 
 import android.content.Context;
+import com.darktile.openhubx.ui.widget.BottomBar;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
@@ -139,6 +140,7 @@ public class RepoListActivity extends SingleFragmentActivity<IBaseContract.Prese
     @Override
     protected void initView(Bundle savedInstanceState) {
         super.initView(savedInstanceState);
+        BottomBar.attach(this);
         String title = getListTitle();
         String subTitle = StringUtils.isBlank(repo) ? user : user.concat("/").concat(repo);
         setToolbarTitle(title, subTitle);

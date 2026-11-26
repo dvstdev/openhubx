@@ -3,6 +3,7 @@
 package com.darktile.openhubx.ui.activity;
 
 import android.content.Context;
+import com.darktile.openhubx.ui.widget.BottomBar;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
@@ -134,15 +135,7 @@ public class RepositoryActivity extends PagerActivity<RepositoryPresenter>
         toolbar.setSubtitleTextAppearance(getActivity(), R.style.Toolbar_Subtitle);
         setToolbarBackEnable();
         setToolbarTitle(mPresenter.getRepoName());
-        setupBottomBar();
-    }
-
-    /** Same bar as the main page: Search opens here, the rest go back to the main page's card. */
-    private void setupBottomBar() {
-        findViewById(R.id.bn_search).setOnClickListener(v -> SearchActivity.show(getActivity()));
-        for (int id : new int[]{R.id.bn_profile, R.id.bn_discover, R.id.bn_more}) {
-            findViewById(id).setOnClickListener(v -> MainActivity.showBottomBarButton(getActivity(), id));
-        }
+        BottomBar.wire(this, findViewById(R.id.bn_bar));
     }
 
     @Override

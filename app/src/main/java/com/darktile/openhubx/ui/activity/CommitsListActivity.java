@@ -3,6 +3,8 @@
 package com.darktile.openhubx.ui.activity;
 
 import android.app.Activity;
+import com.darktile.openhubx.ui.widget.BottomBar;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
@@ -44,7 +46,7 @@ public class CommitsListActivity extends SingleFragmentActivity<IBaseContract.Pr
                         .put("head", head).build());
     }
 
-    public static Intent createIntentForRepo(@NonNull Activity activity, @NonNull String user,
+    public static Intent createIntentForRepo(@NonNull Context activity, @NonNull String user,
                                                 @NonNull String repo, @Nullable String branch) {
         return new Intent(activity, CommitsListActivity.class)
                 .putExtras(BundleHelper.builder()
@@ -71,6 +73,7 @@ public class CommitsListActivity extends SingleFragmentActivity<IBaseContract.Pr
     @Override
     protected void initView(Bundle savedInstanceState) {
         super.initView(savedInstanceState);
+        BottomBar.attach(this);
         String repoFullName = user.concat("/").concat(repo);
         setToolbarTitle(getToolbarTitle(), repoFullName);
         setToolbarScrollAble(true);

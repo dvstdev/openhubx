@@ -3,6 +3,7 @@
 package com.darktile.openhubx.ui.activity;
 
 import android.app.Activity;
+import com.darktile.openhubx.ui.widget.BottomBar;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
@@ -41,6 +42,7 @@ public class NotificationsActivity extends PagerActivity {
     @Override
     protected void initView(Bundle savedInstanceState) {
         super.initView(savedInstanceState);
+        BottomBar.attach(this);
         setToolbarScrollAble(true);
         setToolbarBackEnable();
         setToolbarTitle(getString(R.string.notifications));

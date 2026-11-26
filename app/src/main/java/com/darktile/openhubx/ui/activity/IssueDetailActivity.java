@@ -1,6 +1,7 @@
 package com.darktile.openhubx.ui.activity;
 
 import android.app.Activity;
+import com.darktile.openhubx.ui.widget.BottomBar;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -128,6 +129,7 @@ public class IssueDetailActivity extends BaseActivity<IssueDetailPresenter>
     @Override
     protected void initView(Bundle savedInstanceState) {
         super.initView(savedInstanceState);
+        BottomBar.attach(this);
         setToolbarBackEnable();
         setToolbarTitle(getString(R.string.issue));
         commentBn.setVisibility(View.GONE);

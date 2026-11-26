@@ -37,4 +37,6 @@
     <dimen name="card_view_vertical_margin">4dp</dimen>
     <dimen name="card_view_corner_radius">2dp</dimen>
 
+    <!-- Gap under the floating bottom pill bar. -->
+    <dimen name="bn_bar_margin_bottom">16dp</dimen>
 </resources>

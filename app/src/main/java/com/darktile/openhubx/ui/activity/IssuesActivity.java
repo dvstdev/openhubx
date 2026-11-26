@@ -1,6 +1,7 @@
 package com.darktile.openhubx.ui.activity;
 
 import android.app.Activity;
+import com.darktile.openhubx.ui.widget.BottomBar;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
@@ -98,6 +99,7 @@ public class IssuesActivity extends PagerActivity<IssuesActPresenter>
     @Override
     protected void initView(Bundle savedInstanceState) {
         super.initView(savedInstanceState);
+        BottomBar.attach(this);
         updateEndDrawerContent(R.menu.drawer_menu_issues);
         setToolbarScrollAble(true);
         setToolbarBackEnable();
