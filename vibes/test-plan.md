@@ -51,6 +51,7 @@ command line, so it can show up in the process list while the run is going.
 | Import took another account's bookmarks | Import kept the file's bookmark ids, so it overwrote rows on the same phone | `BookmarkPerAccountE2eTest.importOtherAccountsExport_copiesWithoutTakingTheirs` | — |
 | Repo page had no way to see Actions runs, logs or artifacts | Feature added (repo menu → Actions) | `RepoActionsE2eTest.guest_actionsRunsJobsAndLogHint` (one flow on `dvstdev/openhubx`: menu → runs → run → jobs + debug APK artifact → Log asks to sign in) `signedIn_jobLogShowsText` and `signedIn_artifactDownloads` (debug APK zip downloads through DownloadManager, then is removed) | token for the log and download tests |
 | Downloads failed on Android 13+ and could crash on Android 14 | Asked for `WRITE_EXTERNAL_STORAGE` (never granted on 13+); download-complete receiver had no export flag | `RepoActionsE2eTest.signedIn_artifactDownloads` | token |
+| Repo page had no bottom bar | Bar lived only in the main layout | `RepoBottomBarE2eTest.guest_barHidesOnScrollDownAndShowsOnScrollUp` (one flow on `dvstdev/openhubx`: bar shown, hides on scroll down, back on scroll up, Discover opens the main page card) | — |
 | Import failed on files from other phones | Dates are saved as locale text; one bad row failed the whole file | `BookmarkBackupParseTest` (unit) | — |
 
 ## Still manual

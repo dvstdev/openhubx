@@ -125,4 +125,14 @@
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
+    <!-- Bottom bar; hides on scroll down, shows on scroll up. Must sit in this outer
+         CoordinatorLayout: the inner one has no behaviors, so scrolls pass up to here. -->
+    <include
+        layout="@layout/layout_bn_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="16dp"
+        app:layout_behavior="@string/hide_bottom_view_on_scroll_behavior"/>
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -162,44 +162,13 @@
     </androidx.cardview.widget.CardView>
 
     <!-- ===== Floating centered pill bar (Telegram-style) ===== -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/bn_bar"
+    <include
+        layout="@layout/layout_bn_bar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        app:cardBackgroundColor="#37474F"
-        app:cardCornerRadius="28dp"
-        app:cardElevation="14dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp">
-
-            <ImageView android:id="@+id/bn_search" style="@style/BnBar.Icon"
-                android:src="@drawable/ic_search_title"
-                android:tint="#FFFFFF"
-                android:contentDescription="@string/bn_search"/>
-            <ImageView android:id="@+id/bn_profile" style="@style/BnBar.Icon"
-                android:src="@drawable/ic_menu_person"
-                android:tint="#FFFFFF"
-                android:contentDescription="@string/bn_activities"/>
-            <ImageView android:id="@+id/bn_discover" style="@style/BnBar.Icon"
-                android:src="@drawable/ic_global"
-                android:tint="#FFFFFF"
-                android:contentDescription="@string/bn_trending"/>
-            <ImageView android:id="@+id/bn_more" style="@style/BnBar.Icon"
-                android:src="@drawable/ic_bn_more"
-                android:tint="#FFFFFF"
-                android:contentDescription="@string/bn_settings"/>
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+        app:layout_constraintBottom_toBottomOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

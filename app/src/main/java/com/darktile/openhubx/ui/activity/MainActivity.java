@@ -2,6 +2,7 @@
 
 package com.darktile.openhubx.ui.activity;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.res.TypedArray;
 import android.os.Bundle;
@@ -81,6 +82,14 @@ public class MainActivity extends BaseDrawerActivity<MainPresenter>
     private ImageView bnMore;
     private static final int BN_IDLE = 0xFFFFFFFF;
     private static final int BN_ACTIVE = 0xFFFFCA28;
+    /** Intent extra: id of the bottom-bar button to tap on arrival (bn_profile, bn_discover, bn_more). */
+    private static final String EXTRA_BN_BUTTON = "bnButton";
+
+    /** Brings the main page to the front and taps one bottom-bar button, as if the user did. */
+    public static void showBottomBarButton(@NonNull Context context, int bnButtonId) {
+        context.startActivity(new Intent(context, MainActivity.class)
+                .putExtra(EXTRA_BN_BUTTON, bnButtonId));
+    }
 
     private final Map<Integer, String> TAG_MAP = new HashMap<>();
 
@@ -214,6 +223,23 @@ public class MainActivity extends BaseDrawerActivity<MainPresenter>
         updateTrendingTabs(selectedPage);   // tabLayout is ready only now
         if (selectedPage == R.id.nav_bn_trending) updateTitle(selectedPage);
         setupBottomBar();
+        tapBottomBarButtonFrom(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        tapBottomBarButtonFrom(intent);
+    }
+
+    /** Taps the bottom-bar button another page asked for (see showBottomBarButton). */
+    private void tapBottomBarButtonFrom(Intent intent) {
+        int id = intent == null ? 0 : intent.getIntExtra(EXTRA_BN_BUTTON, 0);
+        if (id == 0) return;
+        intent.removeExtra(EXTRA_BN_BUTTON);
+        hideAllCards();
+        View button = findViewById(id);
+        if (button != null) button.performClick();
     }
 
     /** Daily / Weekly / Monthly tabs for the bottom-bar Trending page. */
