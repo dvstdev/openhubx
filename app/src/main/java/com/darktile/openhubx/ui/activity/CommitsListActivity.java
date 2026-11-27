@@ -83,7 +83,9 @@ public class CommitsListActivity extends SingleFragmentActivity<IBaseContract.Pr
         if (CommitsListType.Compare.equals(type)) {
             return getString(R.string.compare);
         } else if (CommitsListType.Repo.equals(type)) {
-            return getString(R.string.commits).concat(" ").concat(branch);
+            // branch is @Nullable: no branch means the repo's default branch.
+            return branch == null ? getString(R.string.commits)
+                    : getString(R.string.commits).concat(" ").concat(branch);
         } else {
             return getString(R.string.commits);
         }

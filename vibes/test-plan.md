@@ -56,6 +56,7 @@ command line, so it can show up in the process list while the run is going.
 | Guest repo page crashed when its menu was built | `isBookmarked()` and `isForkEnable()` read the signed-in login, which is null for a guest | `RepoActionsE2eTest.guest_actionsRunsJobsAndLogHint`, `RepoBottomBarE2eTest` guest tests | — |
 | Guest crashed on profile, issue detail and issue comments; New Year wishes would crash guests | Same null signed-in login read in `ProfilePresenter`, `IssueDetailActivity`, `IssueTimelinePresenter`, `StarWishesDialog`; now `AppData.getLoggedLogin()` (null-safe); guests get no follow, bookmark, star, watch, edit or comment buttons | manual (no guest profile / issue e2e yet) | — |
 | Guest repo page crashed or jumped to login | Star / watch checks got a 401 for a guest; the 401 handler deleted a null account and sent the guest to login | `RepoActionsE2eTest.guest_actionsRunsJobsAndLogHint` | — |
+| Commits list crashed when opened without a branch | Title did `concat(branch)` with a null branch | `RepoBottomBarE2eTest.guest_commitsListBarHidesAndShows` | — |
 | Import failed on files from other phones | Dates are saved as locale text; one bad row failed the whole file | `BookmarkBackupParseTest` (unit) | — |
 
 ## Still manual

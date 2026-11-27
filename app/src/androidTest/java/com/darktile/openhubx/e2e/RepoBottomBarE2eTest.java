@@ -36,11 +36,8 @@ public class RepoBottomBarE2eTest {
         waitFor("bn_bar");
         assertTrue("Bar not on screen at start", barOnScreen(true));
 
-        waitFor("view_pager").swipe(Direction.UP, 0.8f);    // content scrolls down
-        assertTrue("Bar still on screen after scrolling down", barOnScreen(false));
-
-        waitFor("view_pager").swipe(Direction.DOWN, 0.8f);  // content scrolls up
-        assertTrue("Bar not back after scrolling up", barOnScreen(true));
+        assertTrue("Bar still on screen after scrolling down", swipeUntilBar("view_pager", Direction.UP, false));
+        assertTrue("Bar not back after scrolling up", swipeUntilBar("view_pager", Direction.DOWN, true));
 
         tap("bn_discover");
         assertTrue("Discover card not opened on the main page", shows("card_discover", WAIT_MS));
@@ -57,16 +54,31 @@ public class RepoBottomBarE2eTest {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         waitFor("bn_bar");
         assertTrue("Bar not on screen at start", barOnScreen(true));
-        waitFor("container").swipe(Direction.UP, 0.8f);
-        assertTrue("Bar still on screen after scrolling down", barOnScreen(false));
-        waitFor("container").swipe(Direction.DOWN, 0.8f);
-        assertTrue("Bar not back after scrolling up", barOnScreen(true));
+        assertTrue("Bar still on screen after scrolling down", swipeUntilBar("container", Direction.UP, false));
+        assertTrue("Bar not back after scrolling up", swipeUntilBar("container", Direction.DOWN, true));
         assertTrue("App left the screen (crash?)", appInFront());
+    }
+
+    /**
+     * Swipes the content (UP = content scrolls down) until the bar is on or off screen.
+     * Several swipes may be needed: the first ones only fold the toolbar header, and the
+     * bar moves only once the list itself scrolls.
+     */
+    private static boolean swipeUntilBar(String content, Direction dir, boolean wantOn) {
+        for (int i = 0; i < 4; i++) {
+            waitFor(content).swipe(dir, 0.8f);
+            if (barOnScreen(wantOn, 1_500)) return true;
+        }
+        return false;
     }
 
     /** Waits until the bar is fully on screen (want=true) or fully off it (want=false). */
     private static boolean barOnScreen(boolean want) {
-        long deadline = SystemClock.uptimeMillis() + 5_000;
+        return barOnScreen(want, 5_000);
+    }
+
+    private static boolean barOnScreen(boolean want, long ms) {
+        long deadline = SystemClock.uptimeMillis() + ms;
         while (SystemClock.uptimeMillis() < deadline) {
             UiObject2 bar = device().findObject(id("bn_bar"));
             boolean on = false;
