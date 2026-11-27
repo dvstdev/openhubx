@@ -129,7 +129,7 @@ public class ProfileInfoFragment extends BaseFragment<ProfileInfoPresenter>
         } else if (viewId == R.id.repos_lay) {
             if(mPresenter.getUser().getPublicRepos() == 0) return;
             RepositoriesFragment.RepositoriesType type =
-                    AppData.INSTANCE.getLoggedUser().getLogin().equals(mPresenter.getUser().getLogin()) ?
+                    mPresenter.getUser().getLogin().equals(AppData.INSTANCE.getLoggedLogin()) ?
                     RepositoriesFragment.RepositoriesType.OWNED : RepositoriesFragment.RepositoriesType.PUBLIC;
             RepoListActivity.show(getContext(), type, mPresenter.getUser().getLogin());
         } else if (viewId == R.id.gists_lay) {

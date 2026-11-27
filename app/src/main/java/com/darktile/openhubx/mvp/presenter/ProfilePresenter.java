@@ -118,10 +118,11 @@ public class ProfilePresenter extends BasePresenter<IProfileContract.View>
     }
 
     public boolean isMe(){
-        return user != null && user.getLogin().equals(AppData.INSTANCE.getLoggedUser().getLogin());
+        return user != null && user.getLogin().equals(AppData.INSTANCE.getLoggedLogin());
     }
 
     private void checkFollowingStatus(){
+        if(AppData.INSTANCE.getLoggedLogin() == null) return;   // guest: no following list
         checkStatus(
                 getUserService().checkFollowing(loginId),
                 new CheckStatusCallback() {
@@ -143,6 +144,7 @@ public class ProfilePresenter extends BasePresenter<IProfileContract.View>
 
     @Override
     public boolean isBookmarked() {
+        if(AppData.INSTANCE.getLoggedLogin() == null) return false;   // guest: bookmarks belong to an account
         if(!isBookmarkQueried){
             bookmarked = daoSession.getBookmarkDao()
                     .findOneByUserId(user.getLogin(), AppData.INSTANCE.getLoggedUser().getLogin()) != null;
@@ -153,6 +155,7 @@ public class ProfilePresenter extends BasePresenter<IProfileContract.View>
 
     @Override
     public void bookmark(boolean bookmark) {
+        if(AppData.INSTANCE.getLoggedLogin() == null) return;
         bookmarked = bookmark;
         Bookmark bookmarkModel = daoSession.getBookmarkDao()
                 .findOneByUserId(user.getLogin(), AppData.INSTANCE.getLoggedUser().getLogin());

@@ -53,9 +53,10 @@ public class IssueTimelinePresenter extends BasePresenter<IIssueTimelineContract
 
     @Override
     public boolean isEditAndDeleteEnable(int position) {
-        return AppData.INSTANCE.getLoggedUser().getLogin().equals(issue.getUser().getLogin()) ||
-                AppData.INSTANCE.getLoggedUser().getLogin().equals(issue.getRepoAuthorName()) ||
-                AppData.INSTANCE.getLoggedUser().getLogin().equals(timeline.get(position).getUser().getLogin());
+        String me = AppData.INSTANCE.getLoggedLogin();   // null for a guest
+        return me != null && (me.equals(issue.getUser().getLogin())
+                || me.equals(issue.getRepoAuthorName())
+                || me.equals(timeline.get(position).getUser().getLogin()));
     }
 
     @Override
@@ -189,7 +190,7 @@ public class IssueTimelinePresenter extends BasePresenter<IIssueTimelineContract
         ArrayList<String> users = new ArrayList<String>();
         for(IssueEvent event : timeline){
             String userLoginId = event.getUser() == null ? event.getActor().getLogin() : event.getUser().getLogin();
-            if(!AppData.INSTANCE.getLoggedUser().getLogin().equals(userLoginId)
+            if(!java.util.Objects.equals(userLoginId, AppData.INSTANCE.getLoggedLogin())
                     && !users.contains(userLoginId)){
                 users.add(userLoginId);
             }

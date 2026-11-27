@@ -139,10 +139,9 @@ public class IssueDetailActivity extends BaseActivity<IssueDetailPresenter>
     public boolean onCreateOptionsMenu(Menu menu) {
         if (mPresenter.getIssue() != null) {
             getMenuInflater().inflate(R.menu.menu_issue_detail, menu);
-            boolean isCanToggle = AppData.INSTANCE.getLoggedUser().getLogin()
-                    .equals(mPresenter.getIssue().getUser().getLogin()) ||
-                    AppData.INSTANCE.getLoggedUser().getLogin()
-                            .equals(mPresenter.getIssue().getRepoAuthorName());
+            String me = AppData.INSTANCE.getLoggedLogin();   // null for a guest
+            boolean isCanToggle = me != null && (me.equals(mPresenter.getIssue().getUser().getLogin())
+                    || me.equals(mPresenter.getIssue().getRepoAuthorName()));
             boolean isOpen = mPresenter.getIssue().getState().equals(Issue.IssueState.open);
             if (isCanToggle) {
                 MenuItem item = menu.findItem(R.id.action_issue_toggle);
@@ -214,11 +213,11 @@ public class IssueDetailActivity extends BaseActivity<IssueDetailPresenter>
             issueTimelineFragment.setListScrollListener(this);
         }
 
-        String loggedUser = AppData.INSTANCE.getLoggedUser().getLogin();
-        boolean editAble = loggedUser.equals(issue.getUser().getLogin()) ||
-                loggedUser.equals(issue.getRepoAuthorName());
+        String loggedUser = AppData.INSTANCE.getLoggedLogin();   // null for a guest
+        boolean editAble = loggedUser != null && (loggedUser.equals(issue.getUser().getLogin())
+                || loggedUser.equals(issue.getRepoAuthorName()));
         editBn.setVisibility(editAble ? View.VISIBLE : View.GONE);
-        commentBn.setVisibility(View.VISIBLE);
+        commentBn.setVisibility(loggedUser != null ? View.VISIBLE : View.GONE);
 
     }
 

@@ -123,7 +123,10 @@ public class RepositoryActivity extends PagerActivity<RepositoryPresenter>
             bookmark.setIcon(mPresenter.isBookmarked() ?
                     R.drawable.ic_bookmark_title : R.drawable.ic_un_bookmark_title);
             menu.findItem(R.id.action_wiki).setVisible(mPresenter.getRepository().isHasWiki());
-            bookmark.setVisible(AppData.INSTANCE.getLoggedUser() != null);   // guest has no bookmarks
+            boolean signedIn = AppData.INSTANCE.getLoggedUser() != null;
+            bookmark.setVisible(signedIn);   // guest has no bookmarks
+            starItem.setVisible(signedIn);   // guest cannot star or watch
+            menu.findItem(R.id.action_watch).setVisible(signedIn);
         }
         return true;
     }
@@ -269,6 +272,7 @@ public class RepositoryActivity extends PagerActivity<RepositoryPresenter>
 
     @Override
     public void showStarWishes() {
+        if (AppData.INSTANCE.getLoggedUser() == null) return;   // guest cannot star
         String message = getString(R.string.star_wishes);
         String user = AppData.INSTANCE.getLoggedUser().getName();
         user = StringUtils.isBlank(user) ? AppData.INSTANCE.getLoggedUser().getLogin() : user;

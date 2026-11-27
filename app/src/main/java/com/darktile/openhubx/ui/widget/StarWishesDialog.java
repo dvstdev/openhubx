@@ -38,6 +38,7 @@ public class StarWishesDialog {
     }
 
     public void checkStarWishes() {
+        if (AppData.INSTANCE.getLoggedUser() == null) return;   // guest: no name to greet, no star
         if (!isStarWishesTipable()) return;
         new Handler().postDelayed(() -> {
             if (isStarWishesTipable()) checkStar();

@@ -16,6 +16,7 @@ import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import com.darktile.openhubx.AppData;
 import com.darktile.openhubx.R;
 import com.darktile.openhubx.common.GlideApp;
 import com.darktile.openhubx.inject.component.AppComponent;
@@ -121,10 +122,12 @@ public class ProfileActivity extends PagerActivity<ProfilePresenter>
             getMenuInflater().inflate(R.menu.menu_profile, menu);
             MenuItem followItem = menu.findItem(R.id.action_follow);
             MenuItem bookmark = menu.findItem(R.id.action_bookmark);
-            followItem.setVisible(mPresenter.isUser() && !mPresenter.isMe());
+            boolean guest = AppData.INSTANCE.getLoggedUser() == null;
+            followItem.setVisible(!guest && mPresenter.isUser() && !mPresenter.isMe());
             followItem.setTitle(mPresenter.isFollowing() ? R.string.unfollow : R.string.follow);
             bookmark.setTitle(mPresenter.isBookmarked() ?
                     getString(R.string.remove_bookmark) : getString(R.string.bookmark));
+            bookmark.setVisible(!guest);   // guest has no bookmarks
         }
         return true;
     }

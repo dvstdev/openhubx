@@ -27,6 +27,11 @@ public enum  AppData {
         return loggedUser;
     }
 
+    /** Signed-in login, or null in guest browse. */
+    public String getLoggedLogin() {
+        return loggedUser == null ? null : loggedUser.getLogin();
+    }
+
     public void setLoggedUser(User loggedUser) {
         this.loggedUser = loggedUser;
     }
