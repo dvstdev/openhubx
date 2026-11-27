@@ -332,6 +332,8 @@ public abstract class BasePresenter<V extends IBaseContract.View> implements IBa
     private boolean checkIsUnauthorized(Throwable error){
         if(error instanceof UnauthorizedError){
             AuthUser authUser = AppData.INSTANCE.getAuthUser();
+            // Guest: a 401 only means "sign in to see this". Nothing to sign out; let the caller handle it.
+            if(authUser == null) return false;
             boolean shortLived = authUser != null && authUser.getTokenType() != null;
             // Imported (QR / deep-link) tokens expire or get revoked: point at re-scanning.
             mView.showErrorToast(shortLived

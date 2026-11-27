@@ -31,8 +31,18 @@ if [[ -n "${1:-}" ]]; then
   args+=("-Pandroid.testInstrumentationRunnerArguments.class=com.darktile.openhubx.e2e.$1")
 fi
 
+"$adb" logcat -c -b crash || true
 status=0
 ./gradlew "${args[@]}" || status=$?
+
+# A crash kills the test process and the report shows no stack, so print the app crash log.
+crash_log=app/build/reports/androidTests/connected/crash-logcat.txt
+mkdir -p "$(dirname "$crash_log")"
+"$adb" logcat -d -b crash > "$crash_log" 2>&1 || true
+if [[ -s "$crash_log" ]]; then
+  echo "APP CRASH LOG (also in $crash_log):"
+  head -n 60 "$crash_log"
+fi
 
 # Print each failed test and its first error lines, so the CI log shows why without the report.
 python3 - <<'EOF' || true

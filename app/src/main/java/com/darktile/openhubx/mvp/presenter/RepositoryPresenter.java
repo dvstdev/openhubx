@@ -205,6 +205,7 @@ public class RepositoryPresenter extends BasePresenter<IRepositoryContract.View>
     private void checkStatus(){
         if(isStatusChecked) return;
         isStatusChecked = true;
+        if(AppData.INSTANCE.getLoggedLogin() == null) return;   // guest: star / watch need an account
         checkStarred();
         checkWatched();
     }
